@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Channel Ledger",
+  "version": "1.0.0",
+  "description": "Save a local, searchable copy of the open Discord conversation.",
+  "permissions": ["storage", "activeTab"],
+  "action": {"default_popup": "popup.html"},
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "content_scripts": [
+    {"matches":["https://discord.com/*","https://ptb.discord.com/*","https://canary.discord.com/*"],"js":["observe.js"],"world":"MAIN","run_at":"document_start"},
+    {"matches":["https://discord.com/*","https://ptb.discord.com/*","https://canary.discord.com/*"],"js":["scroll.js"],"run_at":"document_start"}
+  ]
+}

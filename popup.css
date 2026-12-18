@@ -1,0 +1,18 @@
+body{width:330px;margin:0;background:#f7f8fc;color:#242640;font:14px/1.45 system-ui}
+header{display:flex;align-items:center;gap:10px;padding:16px 20px;background:white;border-bottom:1px solid #e4e6ee;font-weight:730;font-size:17px;letter-spacing:-.5px}
+small{margin-left:auto;color:#14735d;background:#e2f7ef;font-size:10px;padding:4px 8px;border-radius:12px;letter-spacing:1px}
+main{padding:18px 20px}
+#name{font-weight:680;overflow-wrap:anywhere}
+#identity,footer,#stats{color:#61677e;font-size:12px}
+section{border:1px solid #e1e3ef;border-radius:14px;padding:15px;background:white;margin:15px 0;color:#60667d;font-size:13px}
+strong{font-size:30px;letter-spacing:-1px;color:#22243d}
+#state{float:right;font-weight:650;color:#594ec6;margin-top:11px}
+p{margin:10px 0 0;overflow-wrap:anywhere}
+button{font:600 14px system-ui;border:0;border-radius:10px;cursor:pointer;padding:12px;background:#6156dc;color:white;width:100%}
+button:hover{filter:brightness(.93)}
+button:disabled{opacity:.55;cursor:default}
+#files:not([hidden]){display:flex;gap:10px;margin-top:10px}
+#files button{color:#5144be;background:#e9e8fc}
+#error,#remove{color:#aa3649}
+#remove{font-size:12px;background:none;padding-bottom:0}
+footer{margin-top:14px}
