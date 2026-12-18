@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Channel Ledger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Save a local, searchable copy of the open Discord conversation.",
   "permissions": ["storage", "activeTab"],
   "action": {"default_popup": "popup.html"},

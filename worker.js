@@ -1,4 +1,4 @@
-import {channel,begin,page,pause,numeric} from './core.mjs'
+import {channel,begin,page,pause,numeric,reachedTop} from './core.mjs'
 import {read,commit,clear} from './db.mjs'
 const session=chrome.storage.session
 let queue=Promise.resolve()
@@ -27,6 +27,12 @@ async function handle(msg,sender){
     }
     if(job.doc!==sender.documentId)return
     if(type==='halt')return stop(job,msg.note)
+    if(type==='top'){
+      reachedTop(s)
+      await commit(s)
+      await session.remove('job')
+      return s
+    }
     if(type==='page'){
       const p=msg.p
       if(p.before!==null&&!numeric(p.before))return stop(job,'Invalid cursor.')

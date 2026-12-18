@@ -57,3 +57,10 @@ export function page(s,p,now=Date.now()) {
   if(s.stalls>=3) pause(s,'Repeated pages without older messages.')
   return rows
 }
+
+export function reachedTop(s){
+  if(s.state!=='running')return
+  if(!s.oldest)return pause(s,'Reached the top, but no messages were captured this run.')
+  s.state='top'
+  s.note=s.warnings.length?'Reached the top. Possible gaps in this archive.':'Reached the start of the visible conversation. Coverage is unverified.'
+}

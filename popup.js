@@ -17,7 +17,7 @@ async function refresh(){
   busy=active
   $('start').textContent=busy?(busy===id?'Stop':'Stop export in other channel'):s?.state==='paused'?'Resume':'Export'
   $('count').textContent=(s?.count||0).toLocaleString()
-  $('state').textContent=({running:'● In progress',paused:'Partial',boundary:'Possible start'})[s?.state]||'Ready'
+  $('state').textContent=({running:'● In progress',paused:'Partial',boundary:'Possible start',top:'Top reached'})[s?.state]||'Ready'
   $('stats').textContent=s?s.pages+' pages this run · '+s.flagged+' flagged':''
   $('note').textContent=s?[s.until>Date.now()&&busy===id?'Rate limited · '+Math.ceil((s.until-Date.now())/1000)+'s remaining':s.note,...s.warnings].join(' '):'Save this conversation on this device.'
   $('files').hidden=!s
