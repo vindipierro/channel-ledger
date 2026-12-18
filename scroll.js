@@ -30,7 +30,7 @@
     if(location.pathname.split('/')[3]!==id)return finish('Channel changed. Partial archive.')
     if(pending)return
     try{update(await send('poll'))}catch{return finish()}
-    if(!running||document.hidden||Date.now()<until)return
+    if(!running||pending||document.hidden||Date.now()<until||Date.now()-last<1800)return
     if(Date.now()-last>30000)return finish('No new page for 30s. Possible beginning, blocked history or changed Discord layout.')
     let el=document.querySelector('[data-list-id="chat-messages"],ol[aria-label] [id^="chat-messages-"]')
     while(el && !(el.scrollHeight>el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)))el=el.parentElement

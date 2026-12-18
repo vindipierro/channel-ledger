@@ -16,7 +16,8 @@ async function stop(job,note) {
 async function handle(msg,sender){
   const {type,id,tab}=msg
   if(!numeric(id))return
-  const {job}=await session.get('job')
+  const {job,failure}=await session.get(['job','failure'])
+  if(sender.tab && (!job || job.tab!==sender.tab.id))return
   const s=await read(id)
   if(sender.tab){
     if(job?.tab!==sender.tab.id||job.id!==id||channel(sender.url)!==id||sender.frameId!==0)return
@@ -36,7 +37,7 @@ async function handle(msg,sender){
     return s
   }
   if(type==='status'){
-    if(s?.state==='running'&&job?.id!==id)pause(s,'Interrupted. Resume to scan again.')
+    if(s?.state==='running'&&job?.id!==id)pause(s,failure===id?'Capture failed. Check storage space.':'Interrupted. Resume to scan again.')
     return {s,busy:job?.id}
   }
   if(type==='stop'&&job)return stop(job,'Stopped by user. Archive is partial.')
@@ -45,21 +46,21 @@ async function handle(msg,sender){
   if(type==='start'){
     if(channel((await chrome.tabs.get(tab)).url)!==id)throw Error('Reopen the channel.')
     await commit(begin(id,s))
-    await session.set({job:{tab,id}})
+    await session.set({job:{tab,id},failure:null})
     try{await chrome.tabs.reload(tab)}catch(e){await session.remove('job');throw e}
   }
 }
 chrome.runtime.onMessage.addListener((msg,sender,reply)=>{
   enqueue(()=>handle(msg,sender)).then(x=>reply(x??null),async e=>{
-    if(sender.tab)await session.remove('job')
+    if(sender.tab)await session.set({job:null,failure:msg.id})
     reply({error:e.message||'Local storage failed.'})
   })
   return true
 })
-function interrupt(tab,doc){
+function interrupt(tab){
   enqueue(async()=>{
     const {job}=await session.get('job')
-    if(job?.tab===tab && (!doc||job.doc&&job.doc!==doc))await stop(job,'Tab closed or reloaded. Partial archive.')
+    if(job?.tab===tab)await stop(job,'Tab closed or reloaded. Partial archive.')
   })
 }
 chrome.tabs.onRemoved.addListener(tab=>interrupt(tab))

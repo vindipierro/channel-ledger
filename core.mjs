@@ -40,6 +40,7 @@ export function page(s,p,now=Date.now()) {
   const rows=[...new Map(p.rows.map(m=>[m.id,clean(m)])).values()]
   const warn=w=>{if(!s.warnings.includes(w))s.warnings.push(w)}
   if(!s.pages && (p.before || p.other)) warn('Latest page unconfirmed.')
+  if(s.pages && !p.before && !p.other) warn('Unexpected latest page. Check coverage.')
   if(p.other) warn('Around or forward page observed. Possible gap.')
   if(s.oldest && p.before && BigInt(p.before)<BigInt(s.oldest)) warn('Skipped history cursor. Possible gap.')
   s.pages++
