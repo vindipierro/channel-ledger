@@ -45,6 +45,7 @@ test('429 respects retry delay and shorter subsequent limits',()=>{
   page(s,{status:429,retry:15.5},100)
   page(s,{status:429,retry:2},200)
   assert.equal(s.until,16600)
+  assert.equal(begin("7",s).until,16600)
   assert.equal(s.pages,0)
 })
 test('stop ignores late data and restart preserves count',()=>{

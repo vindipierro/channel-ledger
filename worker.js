@@ -37,6 +37,9 @@ async function handle(msg,sender){
     return s
   }
   if(type==='status'){
+    if(job?.id===id && !job.doc && Date.now()-Date.parse(s.started)>45000){
+      return {s:await stop(job,'Discord did not connect. Check site access and resume.')}
+    }
     if(s?.state==='running'&&job?.id!==id)pause(s,failure===id?'Capture failed. Check storage space.':'Interrupted. Resume to scan again.')
     return {s,busy:job?.id}
   }
@@ -44,6 +47,7 @@ async function handle(msg,sender){
   if(job)throw Error('Stop the active export first.')
   if(type==='clear')return clear(id)
   if(type==='start'){
+    if(s?.until>Date.now())throw Error('Wait for the rate limit to expire before resuming.')
     if(channel((await chrome.tabs.get(tab)).url)!==id)throw Error('Reopen the channel.')
     await commit(begin(id,s))
     await session.set({job:{tab,id},failure:null})

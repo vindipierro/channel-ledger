@@ -41,6 +41,7 @@
   }
   send('hello').then(s=>{
     if(s?.state!=='running')return
+    update(s)
     document.addEventListener('ledger-page',capture)
     document.dispatchEvent(new CustomEvent('ledger-switch',{detail:id}))
     timer=setInterval(tick,2300)

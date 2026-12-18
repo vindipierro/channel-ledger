@@ -19,7 +19,7 @@ export function clean(m) {
 }
 export function begin(id,previous={}) {
   return {id,count:previous.count||0, flagged:previous.flagged||0, pages:0, state:'running',
-    started:new Date().toISOString(), oldest:null, until:0, stalls:0, warnings:[], note:'Loading latest messages…'}
+    started:new Date().toISOString(), oldest:null, until:previous.until||0, stalls:0, warnings:[], note:'Loading latest messages…'}
 }
 export function pause(s,note) {s.state='paused';s.note=note}
 export function page(s,p,now=Date.now()) {
